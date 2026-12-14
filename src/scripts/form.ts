@@ -18,10 +18,10 @@ export function ajaxForm(form: HTMLFormElement) {
       form.reset();
       form.dispatchEvent(new Event('reset-ui'));
       status.textContent = form.dataset.success ?? 'OK';
-      status.className = 'mt-6 rounded-xl bg-green-50 px-4 py-3 text-green-900';
+      status.className = 'mt-6 border-l-2 border-laiton bg-papier px-4 py-3 text-encre';
     } catch {
       status.textContent = form.dataset.error ?? 'Error';
-      status.className = 'mt-6 rounded-xl bg-red-50 px-4 py-3 text-red-900';
+      status.className = 'mt-6 border-l-2 border-red-700 bg-red-50 px-4 py-3 text-red-900';
     } finally {
       status.hidden = false;
       button.disabled = false;

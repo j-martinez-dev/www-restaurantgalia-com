@@ -3,7 +3,7 @@
 # La lista de menús está en ../carte.yaml y las distinciones en ../distinctions.yaml.
 
 hero:
-  image: ../../assets/accueil/terrasse.jpg
+  image: ../../assets/accueil/hero-plat.jpg
   sousTitre:
     fr: Haute cuisine française aux racines sud-américaines
     es: Alta cocina francesa con raíces sudamericanas
@@ -42,7 +42,7 @@ carte:
     fr: Notre Menu
     es: Nuestro Menú
     en: Our Menu
-  image: ../../assets/accueil/assiette-couteau.jpg
+  image: ../../assets/accueil/carte-plat.jpg
 distinctions:
   titre:
     fr: Distinctions & Récompenses

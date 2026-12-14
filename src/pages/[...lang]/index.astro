@@ -11,75 +11,83 @@ const r = await single('restaurant');
 const p = await single('accueil');
 const { formules } = await single('carte');
 const { distinctions } = await single('distinctions');
+const [intro, ...suite] = tr(lang, p.chef.texte).split(/\n\s*\n/);
 ---
-<Base lang={lang} overlay>
-  <!-- Hero -->
-  <section class="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden px-5 pt-20 text-center">
-    <Image src={p.hero.image} alt="" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover" />
-    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-creme/80 via-creme/65 to-creme/90"></div>
-    <div class="max-w-4xl">
-      <h1 class="text-8xl font-semibold leading-none text-terre sm:text-9xl md:text-[11rem]">{r.nom}</h1>
-      <p class="mt-4 font-serif text-3xl italic text-encre sm:text-4xl">{tr(lang, r.sousTitre)}</p>
-      <p class="mx-auto mt-6 max-w-xl text-lg text-encre/80 sm:text-xl">{tr(lang, p.hero.sousTitre)}</p>
-      <a href={url(lang, '/reservation')} class="btn btn-accent mt-12 !px-10 !py-4 text-base shadow-lg">{tr(lang, p.hero.bouton)}</a>
-      <p class="mt-10 text-xs uppercase tracking-[0.3em] text-pierre">{r.adresse.rue} · {r.adresse.codePostal} {r.adresse.ville}</p>
+<Base lang={lang} sombre>
+  <!-- Hero: texto a la izquierda, plato a la derecha -->
+  <section class="relative isolate overflow-hidden">
+    <div class="mx-auto grid min-h-[100svh] max-w-7xl items-end gap-10 px-6 pt-28 pb-16 lg:grid-cols-12 lg:items-center lg:pb-24">
+      <div class="relative z-10 lg:col-span-6">
+        <p class="eyebrow eyebrow-dark">Paris 14ᵉ · {r.adresse.rue}</p>
+        <h1 class="mt-8 text-[clamp(5.5rem,16vw,12rem)] leading-[0.85] text-lune">{r.nom}</h1>
+        <p class="mt-6 font-serif text-2xl italic text-laiton sm:text-3xl">{tr(lang, r.sousTitre)}</p>
+        <p class="mt-8 max-w-md text-brume">{tr(lang, p.hero.sousTitre)}</p>
+        <div class="mt-12 flex flex-wrap gap-4">
+          <a href={url(lang, '/reservation')} class="btn btn-plein">{tr(lang, p.hero.bouton)}</a>
+          <a href="#menu" class="btn btn-ligne text-lune">{tr(lang, p.carte.titre)}</a>
+        </div>
+      </div>
+      <div class="absolute inset-0 -z-10 lg:relative lg:inset-auto lg:z-auto lg:col-span-6 lg:col-start-7">
+        <Image src={p.hero.image} alt="" widths={[640, 1000, 1400]} sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" fetchpriority="high" class="h-full w-full object-cover opacity-35 lg:aspect-[4/5] lg:h-auto lg:opacity-100" />
+        <div class="absolute inset-0 bg-gradient-to-t from-nuit via-nuit/60 to-nuit/30 lg:hidden"></div>
+      </div>
     </div>
   </section>
 
   <!-- Le chef -->
-  <section id="chef" class="bg-carte py-24 sm:py-32">
-    <div class="mx-auto grid max-w-6xl items-center gap-14 px-5 md:grid-cols-2 md:gap-20">
-      <div>
-        <p class="eyebrow">{t('nav.chef')}</p>
-        <h2 class="mt-3 text-5xl text-terre sm:text-6xl">{tr(lang, p.chef.titre)}</h2>
-        <div class="mt-8 space-y-5 text-lg leading-relaxed text-encre/80">
-          {tr(lang, p.chef.texte).split(/\n\s*\n/).map((x) => <p>{x}</p>)}
-        </div>
-        <a href={url(lang, '/chef')} class="btn btn-ghost mt-10 text-terre">{t('home.discoverChef')}</a>
+  <section id="chef" class="border-t border-ombre bg-nuit-2">
+    <div class="mx-auto grid max-w-7xl items-center gap-14 px-6 py-24 sm:py-32 lg:grid-cols-12">
+      <div data-reveal class="lg:col-span-5">
+        <Image src={p.chef.image} alt={r.chef} widths={[480, 900]} sizes="(min-width: 1024px) 40vw, 100vw" class="aspect-[4/5] w-full object-cover object-top grayscale-[35%]" />
       </div>
-      <Image src={p.chef.image} alt={r.chef} widths={[480, 900]} sizes="(min-width: 768px) 50vw, 100vw" class="aspect-[4/5] w-full rounded-2xl object-cover object-top shadow-2xl" />
-    </div>
-  </section>
-
-  <!-- La carte -->
-  <section id="menu" class="py-24 sm:py-32">
-    <div class="mx-auto max-w-6xl px-5">
-      <h2 class="text-center text-5xl text-terre sm:text-6xl">{tr(lang, p.carte.titre)}</h2>
-      <div class="mt-16 grid items-center gap-14 md:grid-cols-2">
-        <ul class="divide-y divide-filet border-y border-filet">
-          {formules.map((f) => (
-            <li class="flex items-baseline gap-6 py-7">
-              <div class="flex-1">
-                <h3 class="font-sans text-lg font-semibold uppercase tracking-wide">{tr(lang, f.nom)}</h3>
-                {f.description && <p class="mt-1 text-pierre">{tr(lang, f.description)}</p>}
-              </div>
-              <span class="font-serif text-3xl font-semibold text-terre">{prix(lang, f.prix)}</span>
-            </li>
-          ))}
-        </ul>
-        <Image src={p.carte.image} alt="" widths={[480, 840]} sizes="(min-width: 768px) 50vw, 100vw" class="mx-auto w-full max-w-md mix-blend-multiply" />
-      </div>
-      <div class="mt-14 text-center">
-        <a href={url(lang, '/reservation')} class="btn btn-primary">{t('home.reserve')}</a>
+      <div data-reveal class="lg:col-span-6 lg:col-start-7">
+        <p class="eyebrow eyebrow-dark">{t('nav.chef')}</p>
+        <h2 class="mt-6 text-5xl text-lune sm:text-7xl">{tr(lang, p.chef.titre)}</h2>
+        <p class="mt-10 font-serif text-2xl leading-snug text-lune/90 sm:text-[1.75rem]">{intro}</p>
+        <div class="mt-6 space-y-5 text-brume">{suite.map((x) => <p>{x}</p>)}</div>
+        <a href={url(lang, '/chef')} class="btn btn-ligne mt-12 text-lune">{t('home.discoverChef')}</a>
       </div>
     </div>
   </section>
 
-  <!-- Distinctions -->
-  <section id="distinctions" class="bg-carte py-24 sm:py-32">
-    <div class="mx-auto max-w-7xl px-5 text-center">
-      <h2 class="text-5xl text-terre sm:text-6xl">{tr(lang, p.distinctions.titre)}</h2>
-      <p class="mx-auto mt-5 max-w-2xl text-lg text-pierre">{tr(lang, p.distinctions.sousTitre)}</p>
-      <ul class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-        {distinctions.map((d) => (
-          <li class="flex flex-col items-center rounded-2xl border border-filet bg-creme p-8 transition hover:border-cuivre">
-            {d.logo && <Image src={d.logo} alt="" height={80} class="h-20 w-auto object-contain" />}
-            <h3 class="mt-6 font-sans text-base font-semibold">{tr(lang, d.titre)}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-pierre">{tr(lang, d.texte)}</p>
+  <!-- La carte, como una carta impresa -->
+  <section id="menu" class="relative isolate overflow-hidden border-t border-ombre">
+    <Image src={p.carte.image} alt="" widths={[800, 1600]} sizes="100vw" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-20" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-nuit via-nuit/85 to-nuit"></div>
+    <div data-reveal class="mx-auto max-w-3xl px-6 py-28 text-center sm:py-40">
+      <p class="eyebrow eyebrow-dark justify-center">{r.nom}</p>
+      <h2 class="mt-6 text-6xl text-lune sm:text-7xl">{tr(lang, p.carte.titre)}</h2>
+      <span class="mx-auto mt-10 block h-px w-16 bg-laiton" aria-hidden="true"></span>
+      <ul class="mt-14 space-y-12 text-left">
+        {formules.map((f) => (
+          <li>
+            <div class="flex items-baseline gap-4">
+              <h3 class="font-serif text-3xl text-lune sm:text-4xl">{tr(lang, f.nom)}</h3>
+              <span class="mb-2 flex-1 border-b border-dotted border-brume/50" aria-hidden="true"></span>
+              <span class="font-serif text-3xl text-laiton sm:text-4xl">{prix(lang, f.prix)}</span>
+            </div>
+            {f.description && <p class="mt-2 font-serif text-xl italic text-brume">{tr(lang, f.description)}</p>}
           </li>
         ))}
       </ul>
-      <p class="mx-auto mt-16 max-w-3xl text-lg leading-relaxed text-encre/80">{tr(lang, p.distinctions.conclusion)}</p>
+      <a href={url(lang, '/reservation')} class="btn btn-plein mt-20">{t('home.reserve')}</a>
+    </div>
+  </section>
+
+  <!-- Distinctions: transición al ambiente claro -->
+  <section id="distinctions" class="bg-ivoire text-encre">
+    <div data-reveal class="mx-auto max-w-6xl px-6 py-24 text-center sm:py-32">
+      <p class="eyebrow justify-center">{tr(lang, p.distinctions.titre)}</p>
+      <p class="mx-auto mt-8 max-w-3xl font-serif text-3xl leading-snug sm:text-4xl">{tr(lang, p.distinctions.conclusion)}</p>
+      <ul class="mt-20 grid grid-cols-2 items-start gap-x-8 gap-y-14 sm:grid-cols-3 lg:grid-cols-5">
+        {distinctions.map((d) => (
+          <li class="group flex flex-col items-center">
+            {d.logo && <Image src={d.logo} alt="" height={96} class="h-20 w-auto object-contain opacity-80 mix-blend-multiply grayscale transition duration-500 group-hover:opacity-100 group-hover:grayscale-0" />}
+            <h3 class="mt-6 font-sans text-[0.7rem] font-medium uppercase tracking-[0.2em] text-encre">{tr(lang, d.titre)}</h3>
+            <p class="mt-2 max-w-[14rem] text-sm text-pierre">{tr(lang, d.texte)}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 </Base>

@@ -8,21 +8,23 @@ import { langPaths, tr, useT, type Lang } from '../../i18n';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const t = useT(lang);
+const r = await single('restaurant');
 const { photos } = await single('galerie');
 const items = await Promise.all(photos.map(async (p) => ({ ...p, large: await getImage({ src: p.image, width: 1600 }) })));
 ---
 <Base lang={lang} title={t('gallery.title')}>
-  <PageHero title={t('gallery.title')} />
-  <div class="mx-auto max-w-7xl columns-1 gap-5 px-5 py-16 sm:columns-2 lg:columns-3">
+  <PageHero eyebrow={r.nom} title={t('gallery.title')} />
+  <div class="mx-auto max-w-7xl columns-1 gap-4 px-6 pb-28 sm:columns-2 lg:columns-3">
     {items.map((p) => (
-      <a href={p.large.src} data-lightbox class="group mb-5 block break-inside-avoid overflow-hidden rounded-2xl shadow-md">
-        <Image src={p.image} alt={tr(lang, p.alt)} widths={[400, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" class="w-full transition duration-500 group-hover:scale-[1.03]" />
+      <a href={p.large.src} data-lightbox data-reveal class="group relative mb-4 block break-inside-avoid overflow-hidden">
+        <Image src={p.image} alt={tr(lang, p.alt)} widths={[400, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" class="w-full transition duration-[1.2s] ease-[var(--ease-doux)] group-hover:scale-[1.04]" />
+        <span class="absolute inset-0 bg-nuit/0 transition duration-500 group-hover:bg-nuit/15"></span>
       </a>
     ))}
   </div>
-  <dialog id="lightbox" class="m-auto max-h-[92vh] max-w-[92vw] overflow-visible bg-transparent p-0 backdrop:bg-encre/90">
-    <img alt="" class="max-h-[92vh] max-w-[92vw] rounded-xl" />
-    <form method="dialog"><button class="absolute -top-3 -right-3 rounded-full bg-carte px-3 py-1.5 text-sm shadow" aria-label={t('gallery.close')}>✕</button></form>
+  <dialog id="lightbox" class="m-auto max-h-[92vh] max-w-[92vw] overflow-visible bg-transparent p-0 backdrop:bg-nuit/95">
+    <img alt="" class="max-h-[88vh] max-w-[92vw]" />
+    <form method="dialog" class="mt-4 text-center"><button class="btn btn-ligne text-lune">{t('gallery.close')}</button></form>
   </dialog>
 </Base>
 <script>

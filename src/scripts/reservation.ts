@@ -44,7 +44,7 @@ function heuresDisponibles(cfg: ConfigReservation, d: Date, service: string) {
 function pill(name: string, value: string, text: string, required = true) {
   const label = document.createElement('label');
   label.className =
-    'cursor-pointer rounded-xl border border-filet bg-white px-4 py-3 text-center text-sm transition hover:border-cuivre has-[:checked]:border-terre has-[:checked]:bg-terre has-[:checked]:text-creme has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-cuivre';
+    'cursor-pointer border border-filet px-4 py-3 text-center text-sm transition hover:border-encre has-[:checked]:border-encre has-[:checked]:bg-encre has-[:checked]:text-ivoire has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-laiton';
   const input = document.createElement('input');
   Object.assign(input, { type: 'radio', name, value, required, className: 'sr-only' });
   label.append(input, text);
@@ -74,7 +74,7 @@ if (normal) {
       .filter((g) => g.hs.length)
       .map(({ s, hs }) => {
         const wrap = document.createElement('div');
-        wrap.innerHTML = `<p class="mb-2 text-xs font-semibold uppercase tracking-wider text-pierre">${cfg.services[s].nom}</p>`;
+        wrap.innerHTML = `<p class="mb-3 font-serif text-lg italic text-pierre">${cfg.services[s].nom}</p>`;
         const grid = document.createElement('div');
         grid.className = 'grid grid-cols-3 gap-2 sm:grid-cols-5';
         grid.append(...hs.map((h) => pill('time', h, h)));

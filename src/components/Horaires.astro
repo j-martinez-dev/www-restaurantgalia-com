@@ -2,8 +2,8 @@
 /** Horario semanal y cierres excepcionales, generados desde src/content/horaires.yaml. */
 import { single, JOURS_KEYS, heure, fermeturesAVenir, dateLongue } from '../lib/data';
 import { tr, useT, type Lang } from '../i18n';
-interface Props { lang: Lang; showNote?: boolean }
-const { lang, showNote = false } = Astro.props;
+interface Props { lang: Lang; showNote?: boolean; sombre?: boolean }
+const { lang, showNote = false, sombre = false } = Astro.props;
 const t = useT(lang);
 const h = await single('horaires');
 const avenir = fermeturesAVenir(h);
@@ -11,9 +11,9 @@ const avenir = fermeturesAVenir(h);
 <table class="w-full text-sm">
   <tbody>
     {JOURS_KEYS.map((j) => (
-      <tr class="border-b border-filet/70 last:border-0">
-        <th scope="row" class="py-1.5 pr-4 text-left font-medium">{t(`days.${j}`)}</th>
-        <td class="py-1.5 text-right tabular-nums text-pierre">
+      <tr class:list={['border-b last:border-0', sombre ? 'border-ombre' : 'border-filet']}>
+        <th scope="row" class:list={['py-2 pr-4 text-left font-normal', sombre ? 'text-lune' : 'text-encre']}>{t(`days.${j}`)}</th>
+        <td class:list={['py-2 text-right tabular-nums', sombre ? 'text-brume' : 'text-pierre']}>
           {h.semaine[j].length === 0
             ? <span class="italic">{t('footer.closed')}</span>
             : h.semaine[j].map((s) => `${heure(h.services[s].ouverture)}–${heure(h.services[s].fermeture)}`).join(' · ')}
@@ -22,11 +22,11 @@ const avenir = fermeturesAVenir(h);
     ))}
   </tbody>
 </table>
-{showNote && h.note && <p class="mt-3 text-sm text-pierre">{tr(lang, h.note)}</p>}
+{showNote && h.note && <p class="mt-4 text-sm italic text-pierre">{tr(lang, h.note)}</p>}
 {avenir.length > 0 && (
   <ul class="mt-4 space-y-2 text-sm">
     {avenir.map((f) => (
-      <li class="rounded-lg bg-cuivre/10 px-3 py-2 text-encre">
+      <li class="border-l-2 border-laiton pl-3">
         <strong>{f.motif ? tr(lang, f.motif) : t('hours.closure')}</strong>{' · '}
         {+f.du === +f.au
           ? `${t('hours.on')} ${dateLongue(lang, f.du)}`
