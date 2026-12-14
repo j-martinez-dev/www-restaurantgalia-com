@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "build:preview": "SITE_URL=https://j-martinez-dev.github.io BASE_PATH=/galia-paris-gem astro build && rm -f dist/CNAME && touch dist/.nojekyll"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

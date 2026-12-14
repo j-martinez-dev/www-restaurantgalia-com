@@ -87,7 +87,12 @@ npm install        # Node 22+
 npm run dev        # servidor local en http://localhost:4321
 npm run build      # valida contenido + tipos y genera dist/
 npm run preview    # sirve dist/
+npm run build:preview  # versión de pruebas para https://j-martinez-dev.github.io/galia-paris-gem/
 ```
+
+La versión de pruebas se publica subiendo el contenido de `dist/` a la rama `gh-pages` del repo
+`j-martinez-dev/galia-paris-gem` (GitHub Pages sirve esa rama). Esa build no lleva `CNAME` y tiene
+`noindex`, para no interferir con el dominio oficial.
 
 No hay tests; la validación es `npm run build` (incluye `astro check`).
 

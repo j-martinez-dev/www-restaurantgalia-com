@@ -1,5 +1,7 @@
 ---
 /* La antigua página "Actualités" ya no existe: redirige a la portada. */
+import { url, DEFAULT_LANG } from '../i18n';
+const home = url(DEFAULT_LANG);
 ---
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8" /><meta name="robots" content="noindex" /><meta http-equiv="refresh" content="0; url=/" /><link rel="canonical" href="https://www.restaurantgalia.com/" /><title>Restaurant Galia</title></head><body><a href="/">Restaurant Galia</a></body></html>
+<html lang="fr"><head><meta charset="utf-8" /><meta name="robots" content="noindex" /><meta http-equiv="refresh" content={`0; url=${home}`} /><link rel="canonical" href={new URL(home, Astro.site).href} /><title>Restaurant Galia</title></head><body><a href={home}>Restaurant Galia</a></body></html>
