@@ -1,0 +1,40 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { single } from '../../lib/data';
+import { langPaths, tr, useT, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const { photos } = await single('galerie');
+const items = await Promise.all(photos.map(async (p) => ({ ...p, large: await getImage({ src: p.image, width: 1600 }) })));
+---
+<Base lang={lang} title={t('gallery.title')}>
+  <PageHero title={t('gallery.title')} />
+  <div class="mx-auto max-w-7xl columns-1 gap-5 px-5 py-16 sm:columns-2 lg:columns-3">
+    {items.map((p) => (
+      <a href={p.large.src} data-lightbox class="group mb-5 block break-inside-avoid overflow-hidden rounded-2xl shadow-md">
+        <Image src={p.image} alt={tr(lang, p.alt)} widths={[400, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" class="w-full transition duration-500 group-hover:scale-[1.03]" />
+      </a>
+    ))}
+  </div>
+  <dialog id="lightbox" class="m-auto max-h-[92vh] max-w-[92vw] overflow-visible bg-transparent p-0 backdrop:bg-encre/90">
+    <img alt="" class="max-h-[92vh] max-w-[92vw] rounded-xl" />
+    <form method="dialog"><button class="absolute -top-3 -right-3 rounded-full bg-carte px-3 py-1.5 text-sm shadow" aria-label={t('gallery.close')}>✕</button></form>
+  </dialog>
+</Base>
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('#lightbox')!;
+  const img = dlg.querySelector('img')!;
+  document.querySelectorAll<HTMLAnchorElement>('[data-lightbox]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      img.src = a.href;
+      img.alt = a.querySelector('img')?.alt ?? '';
+      dlg.showModal();
+    }),
+  );
+  dlg.addEventListener('click', (e) => e.target === dlg && dlg.close());
+</script>

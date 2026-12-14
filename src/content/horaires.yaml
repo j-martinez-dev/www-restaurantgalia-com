@@ -1,0 +1,50 @@
+# Horarios del restaurante. ÚNICA fuente de verdad: de aquí salen el pie de
+# página, el texto de la página de reservas y los días/horas que se pueden
+# elegir en el calendario de reservas.
+
+# Servicios: horario de apertura y franja en la que se aceptan reservas.
+services:
+  midi:
+    nom: { fr: Midi, es: Mediodía, en: Lunch }
+    ouverture: "12:00"
+    fermeture: "14:30"
+    reservationsDe: "12:00"
+    reservationsA: "13:30"
+  soir:
+    nom: { fr: Soir, es: Noche, en: Dinner }
+    ouverture: "19:00"
+    fermeture: "22:30"
+    reservationsDe: "19:00"
+    reservationsA: "20:30"
+
+# Intervalo (minutos) entre las horas que se ofrecen en el formulario.
+pasMinutes: 15
+
+# Qué servicios abren cada día de la semana. Lista vacía = cerrado.
+semaine:
+  lundi: [midi, soir]
+  mardi: [midi]
+  mercredi: []
+  jeudi: [midi, soir]
+  vendredi: [midi, soir]
+  samedi: [midi, soir]
+  dimanche: [midi]
+
+# Nota que se muestra junto a los horarios (opcional, en los tres idiomas).
+note:
+  fr: Privatisations et groupes possibles en dehors de ces horaires, sur demande.
+  es: Privatizaciones y grupos posibles fuera de este horario, bajo petición.
+  en: Private hire and groups possible outside these hours, on request.
+
+# Cierres excepcionales (vacaciones, festivos...). Fechas en formato AAAA-MM-DD,
+# ambas incluidas. Los cierres ya pasados se pueden borrar.
+# Si se indica "services", solo se cierran esos servicios ese periodo.
+# Ejemplo:
+#   - du: 2026-08-01
+#     au: 2026-08-24
+#     motif: { fr: Congés d'été, es: Vacaciones de verano, en: Summer holidays }
+#   - du: 2026-12-31
+#     au: 2026-12-31
+#     motif: { fr: Réveillon, es: Nochevieja, en: New Year's Eve }
+#     services: [soir]
+fermetures: []

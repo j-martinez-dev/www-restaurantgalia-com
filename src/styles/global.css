@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+@import '@fontsource-variable/cormorant-garamond';
+@import '@fontsource-variable/cormorant-garamond/wght-italic.css';
+@import '@fontsource-variable/inter';
+
+/* Paleta y tipografía de toda la web (inspiradas en galia-paris-gem). */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond Variable', ui-serif, Georgia, serif;
+
+  --color-creme: #f8f4ee;   /* fondo */
+  --color-lin: #efe6d9;     /* fondo secundario */
+  --color-carte: #fffdf9;   /* tarjetas */
+  --color-encre: #33251a;   /* texto */
+  --color-pierre: #7a6655;  /* texto secundario */
+  --color-terre: #85552a;   /* color principal (marrón) */
+  --color-terre-fonce: #6a4220;
+  --color-cuivre: #d9773a;  /* acento (naranja) */
+  --color-filet: #e3d6c5;   /* bordes */
+}
+
+@layer base {
+  html { @apply bg-creme text-encre antialiased scroll-smooth; }
+  body { @apply font-sans; }
+  h1, h2, h3 { @apply font-serif font-medium tracking-tight; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-cuivre; }
+}
+
+@utility eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.25em] text-cuivre;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold tracking-wide transition-colors cursor-pointer disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply bg-terre text-creme hover:bg-terre-fonce;
+}
+@utility btn-accent {
+  @apply bg-cuivre text-white hover:bg-terre;
+}
+@utility btn-ghost {
+  @apply border border-current hover:bg-encre hover:text-creme hover:border-encre;
+}
+@utility field {
+  @apply mt-2 block w-full rounded-xl border border-filet bg-white px-4 py-3 text-base text-encre outline-none transition focus:border-cuivre focus:ring-2 focus:ring-cuivre/20;
+}
+@utility label {
+  @apply block text-sm font-medium text-encre;
+}

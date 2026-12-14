@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { single, prix } from '../../lib/data';
+import { langPaths, tr, useT, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const r = await single('restaurant');
+const c = await single('chequesCadeaux');
+---
+<Base lang={lang} title={t('gift.title')}>
+  <PageHero title={t('gift.title')} />
+  <div class="mx-auto max-w-6xl px-5 py-16">
+    <p class="mx-auto max-w-3xl text-center text-xl leading-relaxed text-encre/85">{tr(lang, c.intro)}</p>
+    <ul class="mt-8 flex flex-wrap justify-center gap-3">
+      {c.occasions.map((o) => <li class="rounded-full bg-cuivre/10 px-4 py-2 font-medium text-terre">{tr(lang, o)}</li>)}
+    </ul>
+
+    <section class="mx-auto mt-12 max-w-3xl rounded-2xl border border-filet bg-carte p-6 sm:p-8">
+      <h2 class="text-3xl text-terre">{t('gift.terms')}</h2>
+      <div class="mt-4 space-y-3 text-encre/80">{c.conditions.map((x) => <p>{tr(lang, x)}</p>)}</div>
+    </section>
+
+    <form id="form-cadeau" method="POST" action={r.formulaires.formspree} data-sending={t('form.sending')} data-success={t('form.success')} data-error={t('form.error')} class="mt-16">
+      <input type="hidden" name="_subject" value={`WEB: Chèque cadeau (${lang})`} />
+      <input type="hidden" name="type" value="Chèque cadeau" />
+      <fieldset>
+        <legend class="sr-only">{t('gift.voucher')}</legend>
+        <div class="grid gap-8 md:grid-cols-2">
+          {c.bons.map((b) => (
+            <label class="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-filet bg-carte shadow-sm transition hover:border-cuivre has-[:checked]:border-terre has-[:checked]:ring-2 has-[:checked]:ring-terre/30">
+              <Image src={b.image} alt="" widths={[480, 900]} sizes="(min-width: 768px) 50vw, 100vw" class="aspect-[3/2] w-full object-cover" />
+              <div class="flex flex-1 flex-col p-6">
+                <h3 class="text-3xl text-terre">{tr(lang, b.titre)}</h3>
+                {b.inclus && <ul class="mt-3 list-inside list-disc text-pierre">{b.inclus.map((x) => <li>{tr(lang, x)}</li>)}</ul>}
+                {b.options && (
+                  <div class="mt-4">
+                    <p class="text-sm font-semibold">{t('gift.options')}</p>
+                    <ul class="mt-1 space-y-1 text-pierre">{b.options.map((o) => <li>+ {tr(lang, o.nom)} · {prix(lang, o.prix)}</li>)}</ul>
+                  </div>
+                )}
+                <div class="mt-auto flex items-center justify-between pt-6">
+                  <span class="font-serif text-4xl font-semibold text-terre">{prix(lang, b.prix)}</span>
+                  <span class="btn btn-ghost text-terre group-has-[:checked]:bg-terre group-has-[:checked]:text-creme">
+                    <input type="radio" name="voucher" value={`${b.id} · ${tr('fr', b.titre)} · ${b.prix} €`} required class="accent-creme" />
+                    {t('gift.choose')}
+                  </span>
+                </div>
+              </div>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="mx-auto mt-14 max-w-2xl rounded-3xl border border-filet bg-carte p-6 sm:p-10">
+        <h2 class="text-center text-4xl text-terre">{t('gift.formTitle')}</h2>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2">
+          <label class="label">{t('gift.firstName')}<input name="first_name" autocomplete="given-name" required class="field" /></label>
+          <label class="label">{t('gift.lastName')}<input name="last_name" autocomplete="family-name" required class="field" /></label>
+          <label class="label">{t('resa.email')}<input name="email" type="email" autocomplete="email" required class="field" /></label>
+          <label class="label">{t('resa.phone')}<input name="phone" type="tel" autocomplete="tel" required class="field" /></label>
+        </div>
+        <label class="label mt-6">{t('resa.message')}<textarea name="message" rows="3" maxlength="1000" class="field"></textarea></label>
+        <button type="submit" class="btn btn-accent mt-8 w-full !py-4 text-base">{t('gift.submit')}</button>
+        <p data-status hidden role="status"></p>
+      </div>
+    </form>
+  </div>
+</Base>
+<script>
+  import { ajaxForm } from '../../scripts/form';
+  ajaxForm(document.querySelector<HTMLFormElement>('#form-cadeau')!);
+</script>

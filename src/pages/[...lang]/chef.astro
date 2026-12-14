@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Blocs from '../../components/Blocs.astro';
+import { single } from '../../lib/data';
+import { langPaths, tr, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const page = await single('chef');
+---
+<Base lang={lang} title={tr(lang, page.titre)}>
+  <PageHero title={tr(lang, page.titre)} />
+  <Blocs lang={lang} blocs={page.blocs} />
+</Base>

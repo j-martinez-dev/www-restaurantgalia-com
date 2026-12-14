@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import terrasse from '../assets/accueil/terrasse.jpg';
+interface Props { title: string; subtitle?: string }
+const { title, subtitle } = Astro.props;
+---
+<section class="relative isolate flex min-h-[38vh] items-center justify-center overflow-hidden px-5 py-20 text-center">
+  <Image src={terrasse} alt="" widths={[800, 1600]} sizes="100vw" loading="eager" class="absolute inset-0 -z-20 h-full w-full object-cover" />
+  <div class="absolute inset-0 -z-10 bg-creme/75"></div>
+  <div class="max-w-3xl">
+    <h1 class="text-5xl leading-tight text-terre sm:text-6xl">{title}</h1>
+    {subtitle && <p class="mt-4 text-lg text-pierre">{subtitle}</p>}
+  </div>
+</section>

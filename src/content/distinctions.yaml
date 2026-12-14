@@ -1,0 +1,49 @@
+# Distinciones que se muestran en la página de inicio, en orden.
+# "logo": ruta relativa a este archivo (los logos viven en src/assets/distinctions/).
+
+distinctions:
+- titre:
+    fr: Top 20 Restaurants de Paris
+    es: Top 20 Restaurants de París
+    en: Top 20 Restaurants in Paris
+  texte:
+    fr: Classé parmi les 20 meilleurs restaurants de Paris (2016)
+    es: Clasificado entre los 20 mejores restaurantes de París (2016)
+    en: Ranked among the 20 best restaurants in Paris (2016)
+  logo: ../assets/distinctions/fines-gueules-2016.png
+- titre:
+    fr: Distinction Gault & Millau
+    es: Distinction Gault & Millau
+    en: Gault & Millau Distinction
+  texte:
+    fr: Reconnu par le prestigieux guide gastronomique français
+    es: Reconocido por la prestigiosa guía gastronómica francesa
+    en: Recognized by the prestigious French gastronomic guide
+  logo: ../assets/distinctions/gault-millau.jpg
+- titre:
+    fr: Maître Restaurateur
+    es: Maître Restaurateur
+    en: Maître Restaurateur
+  texte:
+    fr: Titre décerné par l'État français garantissant l'excellence culinaire
+    es: Título otorgado por el Estado francés que garantiza la excelencia culinaria
+    en: Title awarded by the French State guaranteeing culinary excellence
+  logo: ../assets/distinctions/maitre-restaurateur.jpg
+- titre:
+    fr: Membre Euro-Toques
+    es: Miembro Euro-Toques
+    en: Euro-Toques Member
+  texte:
+    fr: Membre de l'association européenne de chefs engagés pour la qualité
+    es: Parte de la asociación europea de chefs comprometidos con la calidad
+    en: Part of the European association of chefs committed to quality
+  logo: ../assets/distinctions/euro-toques.png
+- titre:
+    fr: Reconnaissance Gastronomique
+    es: Reconocimiento Gastronómico
+    en: Gastronomic Recognition
+  texte:
+    fr: Distinction pour l'excellence en haute cuisine française
+    es: Distinción por la excelencia en alta cocina francesa
+    en: Distinction for excellence in French haute cuisine
+  logo: ../assets/distinctions/college-culinaire.png

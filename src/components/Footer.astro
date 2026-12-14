@@ -1,0 +1,37 @@
+---
+import Horaires from './Horaires.astro';
+import { single } from '../lib/data';
+import { tr, useT, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const r = await single('restaurant');
+---
+<footer class="border-t border-filet bg-lin/60">
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-3">
+    <div>
+      <p class="font-serif text-4xl font-semibold text-terre">{r.nom}</p>
+      <p class="mt-1 font-serif text-lg italic text-pierre">{tr(lang, r.sousTitre)}</p>
+      <p class="mt-5 max-w-xs leading-relaxed text-pierre">{tr(lang, r.description)}</p>
+    </div>
+    <div>
+      <h2 class="eyebrow">{t('footer.contact')}</h2>
+      <address class="mt-5 space-y-3 not-italic text-encre/85">
+        <p><a href={r.adresse.carte} rel="noopener" class="hover:text-cuivre">{r.adresse.rue}<br />{r.adresse.codePostal} {r.adresse.ville}</a>
+          {r.adresse.acces && <span class="mt-1 block text-sm text-pierre">{r.adresse.acces}</span>}</p>
+        <p><a href={`tel:${r.telephone.replace(/\s/g, '')}`} class="hover:text-cuivre">{r.telephone}</a></p>
+        <p><a href={`mailto:${r.email}`} class="hover:text-cuivre">{r.email}</a></p>
+        <p class="flex gap-4 text-sm">
+          {r.reseaux.map((s) => <a href={s.url} rel="noopener" class="underline decoration-filet underline-offset-4 hover:text-cuivre">{s.nom}</a>)}
+        </p>
+      </address>
+    </div>
+    <div>
+      <h2 class="eyebrow">{t('footer.hours')}</h2>
+      <div class="mt-5"><Horaires lang={lang} /></div>
+    </div>
+  </div>
+  <p class="border-t border-filet py-6 text-center text-xs text-pierre">
+    © {new Date().getFullYear()} Restaurant {r.nom}. {t('footer.rights')}
+  </p>
+</footer>

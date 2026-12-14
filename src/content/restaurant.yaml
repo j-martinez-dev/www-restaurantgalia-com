@@ -1,0 +1,59 @@
+# Datos generales del restaurante. Se usan en la cabecera, el pie de página,
+# las páginas de reservas y los datos estructurados para Google.
+# Los textos con fr / es / en van en los tres idiomas.
+nom: Galia
+sousTitre:
+  fr: par Maxim Godigna
+  es: por Maxim Godigna
+  en: by Maxim Godigna
+chef: Maxim Godigna
+description:
+  fr: Restaurant gastronomique franco-sud-américain au cœur du 14ᵉ arrondissement de Paris.
+  es: Restaurante gastronómico franco-sudamericano en el corazón del distrito 14 de París.
+  en: Franco-South American gastronomic restaurant in the heart of Paris's 14th arrondissement.
+adresse:
+  rue: 123 Rue Didot
+  codePostal: "75014"
+  ville: Paris
+  acces: Métro 13 · Tram 3a (Didot)
+  carte: https://maps.google.com/?q=Restaurant+Galia+123+Rue+Didot+75014+Paris
+telephone: "+33 9 83 38 08 18"
+email: restaurantgalia@hotmail.com
+reseaux:
+  - nom: Instagram
+    compte: "@godigna_chef"
+    url: https://www.instagram.com/godigna_chef/
+  - nom: Facebook
+    compte: RestaurantGalia
+    url: https://www.facebook.com/RestaurantGalia/
+
+# Formularios. Todos se envían a Formspree, que reenvía cada solicitud por email.
+formulaires:
+  formspree: https://formspree.io/f/mknakglb
+
+reservation:
+  # Reserva normal: número máximo de personas y cuántos días abiertos se proponen.
+  personnesMax: 8
+  joursProposes: 3
+
+groupes:
+  # Reserva de grupo: a partir de cuántas personas, y cuántos días abiertos se proponen.
+  personnesMin: 8
+  personnesMax: 60
+  joursProposes: 7
+  # Franjas que se ofrecen en el formulario de grupo, por servicio (ver horaires.yaml).
+  creneaux:
+    - service: midi
+      heure: "12:00"
+      libelle: { fr: Déjeuner, es: Almuerzo, en: Lunch }
+    - service: midi
+      heure: "12:30"
+      libelle: { fr: Déjeuner, es: Almuerzo, en: Lunch }
+    - service: soir
+      heure: "19:00"
+      libelle: { fr: Dîner ou cocktail, es: Cena o cóctel, en: Dinner or cocktail }
+    - service: soir
+      heure: "19:30"
+      libelle: { fr: Dîner ou cocktail, es: Cena o cóctel, en: Dinner or cocktail }
+
+googleSiteVerification: 9HSQkZEIOBsYSEsneAYXssNYVzuEiq7poVmS_6mlUm0
