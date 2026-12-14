@@ -14,7 +14,7 @@ const active = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
   data-sombre={sombre ? '' : undefined}
   class:list={[
     'inset-x-0 top-0 z-40 transition-[background-color,border-color] duration-500',
-    sombre ? 'fixed border-b border-transparent text-lune' : 'sticky border-b border-filet bg-ivoire/95 text-encre backdrop-blur',
+    sombre ? 'fixed border-b border-transparent text-lune' : 'sticky border-b border-filet bg-ivoire text-encre',
   ]}
 >
   <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-8 px-6 lg:h-24">
@@ -47,7 +47,7 @@ const active = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
           <span class="absolute inset-x-0 bottom-0 h-px bg-current transition group-open:bottom-1.5 group-open:-rotate-45"></span>
         </span>
       </summary>
-      <nav class="fixed inset-x-0 top-20 bottom-0 overflow-y-auto bg-nuit px-6 pb-10 pt-8 text-lune">
+      <nav class="fixed inset-x-0 top-20 bottom-0 z-50 h-[calc(100dvh-5rem)] overflow-y-auto bg-nuit px-6 pb-10 pt-8 text-lune">
         <ul class="space-y-1">
           {[...NAV, RESERVER].map((l) => (
             <li><a href={url(lang, l.path)} aria-current={active(l.path) ? 'page' : undefined} class="block border-b border-ombre py-4 font-serif text-4xl aria-[current=page]:text-laiton">{t(l.key)}</a></li>
@@ -69,8 +69,7 @@ const active = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
   if (header) {
     const onScroll = () => {
       const solid = window.scrollY > 40 || !!header.querySelector('details[open]');
-      header.classList.toggle('bg-nuit/95', solid);
-      header.classList.toggle('backdrop-blur', solid);
+      header.classList.toggle('bg-nuit', solid);
       header.classList.toggle('border-ombre', solid);
     };
     onScroll();
