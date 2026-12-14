@@ -1,0 +1,9 @@
+version: "3"
+services:
+  gulp:
+    user: 1000:1000
+    image: node-gulp:latest
+    container_name: gulp
+    volumes:
+      - /home/panchitoboy/personal/www-restaurantgalia-com:/source
+    tty: true
