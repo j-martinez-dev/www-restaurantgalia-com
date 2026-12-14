@@ -9,7 +9,7 @@ const { lang, blocs, numeros = false } = Astro.props;
 ---
 <div class="pb-24 sm:pb-32">
   {blocs.map((b, i) => (
-    <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-14 md:grid-cols-12 md:gap-0 md:py-20">
+    <section class="mx-auto grid grid-cols-1 max-w-6xl items-center gap-10 px-6 py-12 md:grid-cols-12 md:gap-0 md:py-20">
       <div data-reveal class:list={['md:col-span-5', i % 2 ? 'md:col-start-8' : 'md:col-start-1']}>
         <Image src={b.image} alt={b.titre ? tr(lang, b.titre) : ''} widths={[480, 800, 1100]} sizes="(min-width: 768px) 40vw, 100vw" class="aspect-[4/5] w-full object-cover object-top" />
       </div>
@@ -18,7 +18,7 @@ const { lang, blocs, numeros = false } = Astro.props;
         {b.titre && <h2 class="mt-2 text-4xl text-encre sm:text-5xl">{tr(lang, b.titre)}</h2>}
         <div class:list={['space-y-5 leading-[1.85] text-encre/80', b.titre && 'mt-8']}>
           {tr(lang, b.texte).split(/\n\s*\n/).map((p, j) => (
-            <p class:list={[j === 0 && !b.titre && 'font-serif text-2xl leading-snug text-encre first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-7xl first-letter:leading-[0.8] first-letter:text-laiton-fonce']}>{p}</p>
+            <p class:list={[j === 0 && !b.titre && 'font-serif text-xl leading-snug text-encre sm:text-2xl first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-6xl sm:first-letter:text-7xl first-letter:leading-[0.8] first-letter:text-laiton-fonce']}>{p}</p>
           ))}
         </div>
       </div>

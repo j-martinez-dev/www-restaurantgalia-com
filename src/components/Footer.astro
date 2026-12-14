@@ -9,8 +9,8 @@ const t = useT(lang);
 const r = await single('restaurant');
 ---
 <footer class="bg-nuit text-brume">
-  <div class="mx-auto max-w-7xl px-6 pt-20 pb-10">
-    <div class="grid gap-14 border-b border-ombre pb-16 md:grid-cols-[1.2fr_1fr_1fr]">
+  <div class="mx-auto max-w-7xl px-6 pt-16 pb-10 sm:pt-20">
+    <div class="grid grid-cols-1 gap-14 border-b border-ombre pb-16 md:grid-cols-[1.2fr_1fr_1fr]">
       <div>
         <p class="font-serif text-5xl text-lune">{r.nom}</p>
         <p class="mt-2 text-[0.65rem] uppercase tracking-[0.35em]">{tr(lang, r.sousTitre)}</p>
@@ -36,7 +36,7 @@ const r = await single('restaurant');
     </div>
     <div class="flex flex-col items-center justify-between gap-4 pt-8 text-xs sm:flex-row">
       <p>© {new Date().getFullYear()} Restaurant {r.nom}. {t('footer.rights')}</p>
-      <ul class="flex flex-wrap gap-5 uppercase tracking-[0.2em] text-[0.65rem]">
+      <ul class="flex flex-wrap justify-center gap-x-5 gap-y-3 uppercase tracking-[0.2em] text-[0.65rem]">
         {NAV.map((l) => <li><a href={url(lang, l.path)} class="transition hover:text-laiton">{t(l.key)}</a></li>)}
       </ul>
     </div>

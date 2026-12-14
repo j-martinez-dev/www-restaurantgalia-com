@@ -23,7 +23,7 @@ const c = await single('chequesCadeaux');
       <input type="hidden" name="type" value="Chèque cadeau" />
       <fieldset>
         <legend class="sr-only">{t('gift.voucher')}</legend>
-        <div class="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
           {c.bons.map((b) => (
             <label data-reveal class="group flex cursor-pointer flex-col">
               <span class="relative block overflow-hidden">
@@ -51,7 +51,7 @@ const c = await single('chequesCadeaux');
 
       <div class="mx-auto mt-28 max-w-2xl border-t border-filet pt-14">
         <h2 class="text-center text-5xl">{t('gift.formTitle')}</h2>
-        <div class="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        <div class="mt-12 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
           <label class="label">{t('gift.firstName')}<input name="first_name" autocomplete="given-name" required class="field" /></label>
           <label class="label">{t('gift.lastName')}<input name="last_name" autocomplete="family-name" required class="field" /></label>
           <label class="label">{t('resa.email')}<input name="email" type="email" autocomplete="email" required class="field" /></label>

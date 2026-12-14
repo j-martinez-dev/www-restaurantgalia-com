@@ -18,10 +18,10 @@ const card = 'border-t border-filet pt-12';
 <Base lang={lang} title={t('resa.title')}>
   <PageHero eyebrow={r.nom} title={t('resa.title')} subtitle={t('resa.subtitle')} />
 
-  <div class="mx-auto grid max-w-6xl gap-16 px-6 pb-28 lg:grid-cols-[1fr_17rem] lg:gap-24">
+  <div class="mx-auto grid grid-cols-1 max-w-6xl gap-16 px-6 pb-28 lg:grid-cols-[1fr_17rem] lg:gap-24">
     <div>
       <!-- Selector -->
-      <div class="grid border border-filet sm:grid-cols-2">
+      <div class="grid grid-cols-1 border border-filet sm:grid-cols-2">
         {[
           { id: 'normal', title: t('resa.normal.title'), sub: t('resa.normal.subtitle', { max: r.reservation.personnesMax }), desc: t('resa.normal.description') },
           { id: 'groupe', title: t('resa.group.title'), sub: t('resa.group.subtitle', { min: r.groupes.personnesMin }), desc: t('resa.group.description') },
@@ -40,19 +40,19 @@ const card = 'border-t border-filet pt-12';
         <input type="hidden" name="type" value="Réservation" />
         <fieldset>
           <legend class="label">{t('resa.date')}</legend>
-          <div data-dates class="mt-4 grid gap-2 sm:grid-cols-3"></div>
+          <div data-dates class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3"></div>
         </fieldset>
         <fieldset class="mt-8">
           <legend class="label">{t('resa.time')}</legend>
           <div data-heures data-empty={t('resa.chooseDateFirst')} data-none={t('resa.noSlots')} class="mt-3 space-y-4"></div>
         </fieldset>
-        <div class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        <div class="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
           <label class="label">{t('resa.guests')}
             <select name="guests" required class="field">
               <option value="" disabled selected>—</option>
               {Array.from({ length: r.reservation.personnesMax }, (_, i) => <option>{i + 1}</option>)}
             </select>
-            <span class="mt-1 block text-xs font-normal text-pierre">{t('resa.guestsNote', { max: r.reservation.personnesMax })}</span>
+            <span class="mt-2 block text-xs font-normal normal-case tracking-normal text-pierre">{t('resa.guestsNote', { max: r.reservation.personnesMax })}</span>
           </label>
           <label class="label">{t('resa.name')}<input name="name" autocomplete="name" minlength="2" maxlength="100" required class="field" /></label>
           <label class="label">{t('resa.email')}<input name="email" type="email" autocomplete="email" required class="field" /></label>
@@ -76,7 +76,7 @@ const card = 'border-t border-filet pt-12';
       <form id="form-groupe" data-panel="groupe" hidden method="POST" action={r.formulaires.formspree} data-config={config} data-creneaux={creneaux} data-jours={r.groupes.joursProposes} {...msgs} class:list={[card, 'mt-14']}>
         <input type="hidden" name="_subject" value={`WEB: Réservation de groupe (${lang})`} />
         <input type="hidden" name="type" value="Groupe" />
-        <div class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        <div class="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
           <label class="label">{t('resa.name')}<input name="name" autocomplete="name" minlength="2" maxlength="100" required class="field" /></label>
           <label class="label">{t('resa.email')}<input name="email" type="email" autocomplete="email" required class="field" /></label>
           <label class="label">{t('resa.phone')}<input name="phone" type="tel" autocomplete="tel" minlength="8" maxlength="20" required class="field" /></label>
@@ -84,12 +84,12 @@ const card = 'border-t border-filet pt-12';
         </div>
         <fieldset class="mt-8">
           <legend class="label">{t('resa.date')}</legend>
-          <div data-dates class="mt-4 grid gap-2 sm:grid-cols-3"></div>
+          <div data-dates class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3"></div>
         </fieldset>
         <label class="label mt-6">{t('resa.group.slot')}
           <select name="time_slot" required disabled class="field"><option value="" disabled selected>{t('resa.chooseDateFirst')}</option></select>
         </label>
-        <div class="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        <div class="mt-8 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
           <label class="label">{t('resa.group.occasion')}<input name="occasion" maxlength="200" placeholder={t('resa.group.occasionPh')} class="field" /></label>
           <label class="label">{t('resa.group.arrival')}<input name="arrival_departure" maxlength="200" placeholder={t('resa.group.arrivalPh')} class="field" /></label>
           <label class="label">{t('resa.group.allergies')}<input name="allergies" maxlength="500" class="field" /></label>
@@ -103,7 +103,7 @@ const card = 'border-t border-filet pt-12';
     </div>
 
     <aside class="space-y-14 lg:border-l lg:border-filet lg:pl-12">
-      <div>
+      <div class="hidden lg:block">
         <h2 class="eyebrow">{t('footer.hours')}</h2>
         <div class="mt-6"><Horaires lang={lang} showNote /></div>
       </div>
