@@ -1,0 +1,22 @@
+# Menús y precios que aparecen en "La carte" de la página de inicio, en orden.
+# "prix" es un número en euros (sin el símbolo €).
+
+formules:
+- nom:
+    fr: Menu à la carte
+    es: Menú a la carta
+    en: À la carte menu
+  prix: 42
+  description:
+    fr: Entrée / Plat / Dessert
+    es: Entrada / Plato / Postre
+    en: Starter / Main course / Dessert
+- nom:
+    fr: Menu midi du jour
+    es: Menú del día
+    en: Lunch menu
+  prix: 25
+  description:
+    fr: Entrée du jour / Plat du jour / Dessert du jour
+    es: Entrada del día / Plato del día / Postre del día
+    en: Starter of the day / Main course of the day / Dessert of the day

@@ -1,0 +1,38 @@
+---
+/** Horario semanal y cierres excepcionales, generados desde src/content/horaires.yaml. */
+import { single, JOURS_KEYS, heure, fermeturesAVenir, dateLongue } from '../lib/data';
+import { tr, useT, type Lang } from '../i18n';
+interface Props { lang: Lang; showNote?: boolean; sombre?: boolean }
+const { lang, showNote = false, sombre = false } = Astro.props;
+const t = useT(lang);
+const h = await single('horaires');
+const avenir = fermeturesAVenir(h);
+---
+<table class="w-full text-sm">
+  <tbody>
+    {JOURS_KEYS.map((j) => (
+      <tr class:list={['border-b last:border-0', sombre ? 'border-ombre' : 'border-filet']}>
+        <th scope="row" class:list={['py-2 pr-4 text-left font-normal', sombre ? 'text-lune' : 'text-encre']}>{t(`days.${j}`)}</th>
+        <td class:list={['py-2 text-right tabular-nums', sombre ? 'text-brume' : 'text-pierre']}>
+          {h.semaine[j].length === 0
+            ? <span class="italic">{t('footer.closed')}</span>
+            : h.semaine[j].map((s) => `${heure(h.services[s].ouverture)}–${heure(h.services[s].fermeture)}`).join(' · ')}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+{showNote && h.note && <p class="mt-4 text-sm italic text-pierre">{tr(lang, h.note)}</p>}
+{avenir.length > 0 && (
+  <ul class="mt-4 space-y-2 text-sm">
+    {avenir.map((f) => (
+      <li class="border-l-2 border-laiton pl-3">
+        <strong>{f.motif ? tr(lang, f.motif) : t('hours.closure')}</strong>{' · '}
+        {+f.du === +f.au
+          ? `${t('hours.on')} ${dateLongue(lang, f.du)}`
+          : `${t('hours.from')} ${dateLongue(lang, f.du)} ${t('hours.to')} ${dateLongue(lang, f.au)}`}
+        {f.services && ` (${f.services.map((s) => tr(lang, h.services[s].nom).toLowerCase()).join(', ')})`}
+      </li>
+    ))}
+  </ul>
+)}

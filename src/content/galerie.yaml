@@ -1,0 +1,36 @@
+# Fotos de la página "Galerie", en el orden en que se muestran.
+# Para añadir una: copia la imagen en src/assets/galerie/ y añade una entrada aquí.
+# "alt" describe la foto en los tres idiomas (accesibilidad y Google).
+
+photos:
+- image: ../assets/galerie/01.jpg
+  alt: &id001
+    fr: Plat du restaurant Galia
+    es: Plato del restaurante Galia
+    en: Dish at Restaurant Galia
+- image: ../assets/galerie/02.jpg
+  alt: *id001
+- image: ../assets/galerie/03.jpg
+  alt: *id001
+- image: ../assets/galerie/04.jpg
+  alt: *id001
+- image: ../assets/galerie/05.jpg
+  alt: *id001
+- image: ../assets/galerie/06.jpg
+  alt: *id001
+- image: ../assets/galerie/07.jpg
+  alt: *id001
+- image: ../assets/galerie/08.jpg
+  alt: *id001
+- image: ../assets/galerie/09.jpg
+  alt: *id001
+- image: ../assets/galerie/10.jpg
+  alt: *id001
+- image: ../assets/galerie/11.jpg
+  alt: *id001
+- image: ../assets/galerie/12.jpg
+  alt: *id001
+- image: ../assets/galerie/13.jpg
+  alt: *id001
+- image: ../assets/galerie/14.jpg
+  alt: *id001

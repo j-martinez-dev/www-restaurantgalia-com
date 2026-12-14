@@ -1,0 +1,67 @@
+# Página de inicio. Los textos van en los tres idiomas (fr, es, en): si cambias
+# uno, actualiza también los otros dos. Las imágenes son rutas relativas a este archivo.
+# La lista de menús está en ../carte.yaml y las distinciones en ../distinctions.yaml.
+
+hero:
+  image: ../../assets/accueil/hero-plat.jpg
+  sousTitre:
+    fr: Haute cuisine française aux racines sud-américaines
+    es: Alta cocina francesa con raíces sudamericanas
+    en: French haute cuisine with South American roots
+  bouton:
+    fr: Réserver une table
+    es: Reservar una mesa
+    en: Book a table
+chef:
+  titre:
+    fr: Maxim Godigna
+    es: Maxim Godigna
+    en: Maxim Godigna
+  image: ../../assets/chef/portrait.jpg
+  texte:
+    fr: |-
+      Diplômé de la haute École de cuisine Grégoire Ferrandi et issu d'établissements étoilés de renommée mondiale comme le Park Hyatt Place Vendôme et le restaurant Le Paris de l'hôtel Le Lutetia, Maxim Godigna a créé son restaurant Galia en 2015.
+
+      Avec un père Italo-Vénézuélien et une mère française, Maxim Godigna s'imprègne de ces différentes cultures depuis son très jeune âge.
+
+      La cuisine du chef est une fusion franco-sud-américaine avec une carte qui change chaque semaine selon son inspiration. Tous les plats sont élaborés sur place à base de produits frais et raffinés.
+    es: |-
+      Diplomado de la prestigiosa escuela de cocina Grégoire Ferrandi y proveniente de establecimientos con estrellas Michelin de renombre mundial como el Park Hyatt Place Vendôme y el restaurante Le Paris del hotel Le Lutetia, Maxim Godigna creó su restaurante Galia en 2015.
+
+      Con un padre ítalo-venezolano y una madre francesa, Maxim Godigna se ha impregnado de estas diferentes culturas desde muy joven.
+
+      La cocina del chef es una fusión franco-sudamericana con una carta que cambia cada semana según su inspiración. Todos los platos se elaboran en el lugar a base de productos frescos y refinados.
+    en: |-
+      A graduate of the prestigious Grégoire Ferrandi culinary school and coming from world-renowned Michelin-starred establishments such as the Park Hyatt Place Vendôme and Le Paris restaurant at the Le Lutetia hotel, Maxim Godigna created his restaurant Galia in 2015.
+
+      With an Italian-Venezuelan father and a French mother, Maxim Godigna has been immersed in these different cultures from a very young age.
+
+      The chef's cuisine is a Franco-South American fusion with a menu that changes weekly according to his inspiration. All dishes are prepared on-site using fresh and refined products.
+carte:
+  titre:
+    fr: Notre Menu
+    es: Nuestro Menú
+    en: Our Menu
+  image: ../../assets/accueil/carte-plat.jpg
+distinctions:
+  titre:
+    fr: Distinctions & Récompenses
+    es: Distinciones & Premios
+    en: Awards & Distinctions
+  sousTitre:
+    fr: Reconnaissances qui attestent de notre excellence gastronomique
+    es: Reconocimientos que avalan nuestra excelencia gastronómica
+    en: Recognition that validates our gastronomic excellence
+  conclusion:
+    fr: >-
+      Depuis 2015, le Restaurant Galia s'est imposé comme une référence de la gastronomie parisienne,
+      se distinguant par sa cuisine innovante qui fusionne la tradition française avec les racines sud-américaines
+      du Chef Maxim Godigna.
+    es: >-
+      Desde 2015, el Restaurant Galia se ha consolidado como referencia de la gastronomía parisina, destacando
+      por su cocina innovadora que fusiona la tradición francesa con las raíces sudamericanas del Chef
+      Maxim Godigna.
+    en: >-
+      Since 2015, Restaurant Galia has established itself as a reference in Parisian gastronomy, standing
+      out for its innovative cuisine that fuses French tradition with Chef Maxim Godigna's South American
+      roots.

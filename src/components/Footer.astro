@@ -1,0 +1,44 @@
+---
+import Horaires from './Horaires.astro';
+import { single } from '../lib/data';
+import { NAV, RESERVER } from '../lib/nav';
+import { tr, url, useT, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const r = await single('restaurant');
+---
+<footer class="bg-nuit text-brume">
+  <div class="mx-auto max-w-7xl px-6 pt-16 pb-10 sm:pt-20">
+    <div class="grid grid-cols-1 gap-14 border-b border-ombre pb-16 md:grid-cols-[1.2fr_1fr_1fr]">
+      <div>
+        <p class="font-serif text-5xl text-lune">{r.nom}</p>
+        <p class="mt-2 text-[0.65rem] uppercase tracking-[0.35em]">{tr(lang, r.sousTitre)}</p>
+        <p class="mt-8 max-w-xs text-sm leading-relaxed">{tr(lang, r.description)}</p>
+        <a href={url(lang, RESERVER.path)} class="btn btn-plein mt-8">{t(RESERVER.key)}</a>
+      </div>
+      <div>
+        <h2 class="eyebrow eyebrow-dark">{t('footer.contact')}</h2>
+        <address class="mt-6 space-y-4 text-sm not-italic leading-relaxed">
+          <p><a href={r.adresse.carte} rel="noopener" class="text-lune transition hover:text-laiton">{r.adresse.rue}<br />{r.adresse.codePostal} {r.adresse.ville}</a>
+            {r.adresse.acces && <span class="mt-1 block">{r.adresse.acces}</span>}</p>
+          <p><a href={`tel:${r.telephone.replace(/\s/g, '')}`} class="text-lune transition hover:text-laiton">{r.telephone}</a></p>
+          <p><a href={`mailto:${r.email}`} class="transition hover:text-laiton">{r.email}</a></p>
+          <p class="flex gap-5 pt-2 text-[0.7rem] uppercase tracking-[0.2em]">
+            {r.reseaux.map((s) => <a href={s.url} rel="noopener" class="transition hover:text-laiton">{s.nom}</a>)}
+          </p>
+        </address>
+      </div>
+      <div>
+        <h2 class="eyebrow eyebrow-dark">{t('footer.hours')}</h2>
+        <div class="mt-6"><Horaires lang={lang} sombre /></div>
+      </div>
+    </div>
+    <div class="flex flex-col items-center justify-between gap-4 pt-8 text-xs sm:flex-row">
+      <p>© {new Date().getFullYear()} Restaurant {r.nom}. {t('footer.rights')}</p>
+      <ul class="flex flex-wrap justify-center gap-x-5 gap-y-3 uppercase tracking-[0.2em] text-[0.65rem]">
+        {NAV.map((l) => <li><a href={url(lang, l.path)} class="transition hover:text-laiton">{t(l.key)}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>
